@@ -1,0 +1,1055 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tự Cài Modem Viettel Tại Nhà — Đơn Giản, Không Cần Kỹ Thuật Viên</title>
+<meta name="description" content="Hướng dẫn chi tiết tự cài modem Viettel tại nhà trong 4 bước, 15 phút. Không cần kỹ thuật viên. Miễn phí.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400&family=DM+Sans:wght@300;400;500;600&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+/* ═══════════════════════════════════════════════
+   DESIGN TOKENS — Viettel Networks Brand 2025
+═══════════════════════════════════════════════ */
+:root {
+  --red:       #E30613;
+  --red-dark:  #B30000;
+  --red-light: #FF2D2D;
+  --black:     #0A0A0A;
+  --dark:      #1A1A1A;
+  --gray1:     #4A4A4A;
+  --gray2:     #7F7F7F;
+  --gray3:     #CCCCCC;
+  --gray4:     #F5F5F5;
+  --white:     #FFFFFF;
+
+  --font-display: 'Bebas Neue', sans-serif;
+  --font-head:    'Barlow', sans-serif;
+  --font-body:    'DM Sans', sans-serif;
+  --font-mono:    'Roboto Mono', monospace;
+
+  --xs:  4px;  --sm: 8px;   --md: 16px;
+  --lg: 24px;  --xl: 32px;  --2xl: 48px;
+  --3xl: 64px; --4xl: 96px;
+
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+
+  --shadow-sm: 0 2px 8px rgba(0,0,0,.08);
+  --shadow-md: 0 8px 32px rgba(0,0,0,.12);
+  --shadow-lg: 0 24px 64px rgba(0,0,0,.18);
+
+  --ease: cubic-bezier(0.4,0,0.2,1);
+  --nav-h: 72px;
+}
+
+/* ═══════════════════════════════ RESET */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; font-size: 16px; }
+body { font-family: var(--font-body); color: var(--black); background: var(--white); overflow-x: hidden; -webkit-font-smoothing: antialiased; }
+img { max-width: 100%; display: block; }
+a { color: inherit; text-decoration: none; }
+button { cursor: pointer; border: none; background: none; font-family: inherit; }
+ul { list-style: none; }
+
+/* ═══════════════════════════════ UTILITIES */
+.container { width: 100%; max-width: 1200px; margin: 0 auto; padding: 0 var(--xl); }
+.section { padding: var(--4xl) 0; }
+.section--gray { background: var(--gray4); }
+.section--dark { background: var(--dark); }
+.section-label { font-family: var(--font-mono); font-size: 11px; font-weight: 500; letter-spacing: 3px; text-transform: uppercase; color: var(--red); margin-bottom: var(--md); display: block; }
+.section-title { font-family: var(--font-head); font-size: clamp(28px,4vw,40px); font-weight: 800; line-height: 1.15; color: var(--black); margin-bottom: var(--md); }
+.section-title--light { color: var(--white); }
+.section-sub  { font-size: 17px; color: var(--gray1); line-height: 1.7; max-width: 560px; }
+.section-sub--light { color: rgba(255,255,255,.7); }
+.section-head { margin-bottom: var(--3xl); }
+.tag { display: inline-flex; align-items: center; gap: 6px; font-family: var(--font-mono); font-size: 11px; font-weight: 500; letter-spacing: 2px; text-transform: uppercase; padding: 6px 14px; border-radius: 100px; }
+.tag--red   { background: rgba(227,6,19,.1); color: var(--red); border: 1px solid rgba(227,6,19,.25); }
+.tag--white { background: rgba(255,255,255,.1); color: var(--white); border: 1px solid rgba(255,255,255,.25); }
+
+/* ═══════════════════════════════ BUTTONS */
+.btn { display: inline-flex; align-items: center; gap: 8px; font-family: var(--font-head); font-weight: 700; font-size: 15px; padding: 14px 28px; border-radius: var(--radius-sm); transition: all 200ms var(--ease); letter-spacing: .3px; }
+.btn--primary { background: var(--red); color: var(--white); box-shadow: 0 4px 16px rgba(227,6,19,.35); }
+.btn--primary:hover { background: var(--red-dark); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(227,6,19,.4); }
+.btn--primary:active { transform: translateY(0); }
+.btn--ghost  { background: transparent; color: var(--white); border: 1.5px solid rgba(255,255,255,.4); }
+.btn--ghost:hover { border-color: var(--white); background: rgba(255,255,255,.08); }
+.btn--outline { background: transparent; color: var(--red); border: 2px solid var(--red); }
+.btn--outline:hover { background: var(--red); color: var(--white); }
+.btn--white  { background: var(--white); color: var(--red); box-shadow: 0 4px 20px rgba(0,0,0,.15); }
+.btn--white:hover { background: var(--gray4); transform: translateY(-2px); }
+.btn svg { width: 18px; height: 18px; transition: transform 200ms var(--ease); }
+.btn:hover svg { transform: translateX(4px); }
+.btn--lg { font-size: 16px; padding: 16px 32px; }
+
+/* ═══════════════════════════════ NAV */
+.nav { position: fixed; top: 0; left: 0; right: 0; height: var(--nav-h); z-index: 1000; transition: background 300ms var(--ease), box-shadow 300ms var(--ease); }
+.nav.scrolled { background: rgba(255,255,255,.92); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); box-shadow: 0 1px 0 rgba(0,0,0,.08); }
+.nav__inner { height: 100%; display: flex; align-items: center; justify-content: space-between; gap: var(--xl); }
+.nav__logo { display: flex; align-items: center; gap: var(--sm); flex-shrink: 0; }
+.nav__logo-mark { width: 36px; height: 36px; background: var(--red); border-radius: var(--radius-sm); display: flex; align-items: center; justify-content: center; }
+.nav__logo-mark svg { width: 22px; height: 22px; fill: var(--white); }
+.nav__logo-text { font-family: var(--font-head); font-weight: 800; font-size: 17px; color: var(--black); transition: color 300ms; }
+.nav.transparent .nav__logo-text { color: var(--white); }
+.nav__menu { display: flex; align-items: center; gap: var(--xl); }
+.nav__link { font-family: var(--font-head); font-size: 14px; font-weight: 600; color: var(--gray1); transition: color 200ms; position: relative; padding: 4px 0; }
+.nav__link::after { content: ''; position: absolute; bottom: -2px; left: 0; right: 100%; height: 2px; background: var(--red); transition: right 200ms var(--ease); }
+.nav__link:hover, .nav__link.active { color: var(--black); }
+.nav__link:hover::after, .nav__link.active::after { right: 0; }
+.nav.transparent .nav__link { color: rgba(255,255,255,.7); }
+.nav.transparent .nav__link:hover, .nav.transparent .nav__link.active { color: var(--white); }
+.nav__actions { display: flex; align-items: center; gap: var(--md); flex-shrink: 0; }
+.nav__hotline { font-family: var(--font-mono); font-size: 12px; color: var(--gray2); transition: color 200ms; }
+.nav.transparent .nav__hotline { color: rgba(255,255,255,.5); }
+.nav__hamburger { display: none; flex-direction: column; gap: 5px; padding: var(--sm); width: 40px; }
+.nav__hamburger span { display: block; height: 2px; background: var(--black); transition: all 200ms; border-radius: 2px; }
+.nav.transparent .nav__hamburger span { background: var(--white); }
+.nav__hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.nav__hamburger.open span:nth-child(2) { opacity: 0; }
+.nav__hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+@media(max-width:900px) {
+  .nav__menu { display: none; position: fixed; inset: var(--nav-h) 0 0; background: rgba(255,255,255,.97); backdrop-filter: blur(16px); flex-direction: column; justify-content: flex-start; padding: var(--2xl) var(--xl); gap: var(--xl); z-index: 999; opacity: 0; pointer-events: none; transition: opacity 200ms var(--ease); }
+  .nav__menu.open { display: flex; opacity: 1; pointer-events: all; }
+  .nav__link { font-size: 24px; color: var(--black) !important; }
+  .nav__link::after { display: none; }
+  .nav__hamburger { display: flex; }
+  .nav__hotline, .nav__actions .btn { display: none; }
+}
+
+/* ═══════════════════════════════ HERO */
+.hero { min-height: 100vh; background: var(--black); display: flex; align-items: center; padding-top: var(--nav-h); position: relative; overflow: hidden; }
+.hero__bg { position: absolute; inset: 0; overflow: hidden; }
+.hero__grid { position: absolute; inset: 0; background-image: linear-gradient(rgba(255,255,255,.03) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.03) 1px, transparent 1px); background-size: 64px 64px; }
+.hero__glow { position: absolute; top: -200px; right: -200px; width: 700px; height: 700px; background: radial-gradient(circle, rgba(227,6,19,.18) 0%, transparent 65%); pointer-events: none; }
+.hero__glow2 { position: absolute; bottom: -100px; left: -100px; width: 500px; height: 500px; background: radial-gradient(circle, rgba(227,6,19,.08) 0%, transparent 65%); pointer-events: none; }
+.hero__content { position: relative; z-index: 2; display: grid; grid-template-columns: 1fr 1fr; gap: var(--4xl); align-items: center; padding: var(--4xl) 0; width: 100%; }
+.hero__text { }
+.hero__eyebrow { margin-bottom: var(--xl); display: flex; align-items: center; gap: var(--md); flex-wrap: wrap; }
+.hero__h1 { font-family: var(--font-display); font-size: clamp(42px, 5.5vw, 76px); line-height: .95; letter-spacing: 1.5px; color: var(--white); margin-bottom: var(--xl); }
+.hero__h1 span { color: var(--red); display: block; }
+.hero__sub { font-size: 17px; color: rgba(255,255,255,.65); line-height: 1.75; max-width: 480px; margin-bottom: var(--2xl); }
+.hero__actions { display: flex; align-items: center; gap: var(--md); flex-wrap: wrap; margin-bottom: var(--xl); }
+.hero__badges { display: flex; flex-wrap: wrap; gap: var(--sm); }
+.hero__badge { font-family: var(--font-mono); font-size: 11px; color: rgba(255,255,255,.55); display: flex; align-items: center; gap: 6px; }
+.hero__badge::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--red); flex-shrink: 0; }
+.hero__badge:not(:last-child)::after { content: '|'; margin-left: var(--sm); color: rgba(255,255,255,.2); }
+
+/* modem illustration */
+.hero__visual { display: flex; justify-content: center; align-items: center; }
+.modem-card { width: 100%; max-width: 440px; background: var(--dark); border: 1px solid rgba(255,255,255,.08); border-radius: var(--radius-lg); padding: var(--2xl); position: relative; overflow: hidden; }
+.modem-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, var(--red), var(--red-dark)); }
+.modem-body { display: flex; flex-direction: column; align-items: center; gap: var(--lg); }
+.modem-device { width: 200px; height: 120px; background: linear-gradient(135deg, #2a2a2a, #1a1a1a); border-radius: var(--radius-md); border: 1px solid rgba(255,255,255,.1); position: relative; display: flex; align-items: flex-end; justify-content: center; padding-bottom: var(--md); box-shadow: 0 20px 60px rgba(0,0,0,.5); }
+.modem-device::after { content: ''; position: absolute; top: var(--sm); left: 50%; transform: translateX(-50%); width: 60px; height: 4px; background: rgba(255,255,255,.06); border-radius: 2px; }
+.modem-antennas { display: flex; gap: var(--xl); margin-bottom: -8px; }
+.modem-antenna { width: 4px; height: 50px; background: linear-gradient(180deg,#444,#2a2a2a); border-radius: 2px 2px 0 0; position: relative; }
+.modem-antenna::after { content: ''; position: absolute; top: 0; left: 50%; transform: translateX(-50%); width: 8px; height: 8px; border-radius: 50%; background: var(--gray2); }
+.modem-lights { display: flex; gap: var(--sm); align-items: center; }
+.modem-light { width: 8px; height: 8px; border-radius: 50%; }
+.modem-light.on  { background: #00d26a; box-shadow: 0 0 8px #00d26a; animation: blink 2s ease-in-out infinite; }
+.modem-light.on2 { background: #00d26a; box-shadow: 0 0 8px #00d26a; animation: blink 2s ease-in-out infinite .4s; }
+.modem-light.on3 { background: var(--red); box-shadow: 0 0 8px var(--red); animation: blink 3s ease-in-out infinite .8s; }
+.modem-light.off { background: rgba(255,255,255,.12); }
+@keyframes blink { 0%,100%{opacity:1} 50%{opacity:.35} }
+.modem-wifi { display: flex; flex-direction: column; align-items: center; gap: var(--xs); }
+.wifi-rings { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.wifi-ring { border-radius: 50% 50% 0 0; border: 2.5px solid; border-bottom: none; animation: wifi-pulse 2s ease-out infinite; }
+.wifi-ring:nth-child(1){ width: 12px; height: 9px;  border-color: var(--red); animation-delay:.0s; }
+.wifi-ring:nth-child(2){ width: 24px; height: 16px; border-color: rgba(227,6,19,.6); animation-delay:.15s; }
+.wifi-ring:nth-child(3){ width: 38px; height: 24px; border-color: rgba(227,6,19,.3); animation-delay:.3s; }
+.wifi-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--red); margin-top: 2px; }
+@keyframes wifi-pulse { 0%,100%{opacity:1} 50%{opacity:.4} }
+.wifi-labels { display: flex; gap: var(--md); }
+.wifi-label { font-family: var(--font-mono); font-size: 10px; color: rgba(255,255,255,.45); }
+.wifi-label span { color: var(--red); }
+.modem-status { width: 100%; display: flex; flex-direction: column; gap: var(--sm); }
+.status-row { display: flex; justify-content: space-between; align-items: center; padding: var(--sm) var(--md); background: rgba(255,255,255,.04); border-radius: var(--radius-sm); border: 1px solid rgba(255,255,255,.06); }
+.status-label { font-family: var(--font-mono); font-size: 11px; color: var(--gray2); }
+.status-val { font-family: var(--font-mono); font-size: 11px; color: #00d26a; font-weight: 500; }
+.status-val.red { color: var(--red); }
+
+.hero__scroll { position: absolute; bottom: var(--xl); left: 50%; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: var(--sm); animation: float 2s ease-in-out infinite; cursor: pointer; }
+.hero__scroll span { font-family: var(--font-mono); font-size: 10px; color: rgba(255,255,255,.3); letter-spacing: 2px; text-transform: uppercase; }
+.scroll-arrow { width: 24px; height: 24px; border-right: 2px solid rgba(255,255,255,.3); border-bottom: 2px solid rgba(255,255,255,.3); transform: rotate(45deg); }
+@keyframes float { 0%,100%{transform:translateX(-50%) translateY(0)} 50%{transform:translateX(-50%) translateY(8px)} }
+
+@media(max-width:900px) {
+  .hero__content { grid-template-columns: 1fr; gap: var(--2xl); }
+  .hero__visual { order: -1; }
+  .modem-card { max-width: 320px; padding: var(--xl); }
+}
+
+/* ═══════════════════════════════ STATS BAR */
+.stats { background: var(--white); border-bottom: 1px solid rgba(0,0,0,.06); }
+.stats__inner { display: flex; align-items: stretch; }
+.stats__item { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: var(--2xl) var(--xl); position: relative; text-align: center; }
+.stats__item:not(:last-child)::after { content: ''; position: absolute; right: 0; top: 20%; bottom: 20%; width: 1px; background: var(--gray3); }
+.stats__num { font-family: var(--font-display); font-size: clamp(36px,4vw,52px); color: var(--red); letter-spacing: 1px; line-height: 1; }
+.stats__label { font-family: var(--font-body); font-size: 13px; color: var(--gray1); margin-top: var(--xs); font-weight: 500; }
+@media(max-width:640px) {
+  .stats__inner { flex-wrap: wrap; }
+  .stats__item { flex-basis: 50%; }
+  .stats__item:nth-child(2)::after, .stats__item:nth-child(4)::after { display: none; }
+}
+
+/* ═══════════════════════════════ BENEFITS */
+.benefits__grid { display: grid; grid-template-columns: repeat(3,1fr); gap: var(--xl); }
+.benefit-card { background: var(--white); border: 1px solid var(--gray3); border-radius: var(--radius-md); padding: var(--2xl); transition: all 250ms var(--ease); opacity: 0; transform: translateY(24px); }
+.benefit-card.visible { opacity: 1; transform: translateY(0); }
+.benefit-card:hover { border-color: var(--red); transform: translateY(-4px); box-shadow: var(--shadow-md); }
+.benefit-card:hover .benefit-icon { background: var(--red); color: var(--white); }
+.benefit-icon { width: 52px; height: 52px; border-radius: var(--radius-sm); background: rgba(227,6,19,.08); color: var(--red); font-size: 24px; display: flex; align-items: center; justify-content: center; margin-bottom: var(--lg); transition: all 250ms var(--ease); }
+.benefit-title { font-family: var(--font-head); font-size: 17px; font-weight: 700; color: var(--black); margin-bottom: var(--sm); }
+.benefit-desc  { font-size: 14px; color: var(--gray1); line-height: 1.7; }
+@media(max-width:960px) { .benefits__grid { grid-template-columns: repeat(2,1fr); } }
+@media(max-width:600px) { .benefits__grid { grid-template-columns: 1fr; } }
+
+/* ═══════════════════════════════ SCENARIOS */
+.scenarios { background: var(--black); position: relative; overflow: hidden; }
+.scenarios::before { content:''; position:absolute; top:0; left:0; right:0; bottom:0; background-image: linear-gradient(rgba(255,255,255,.02) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.02) 1px, transparent 1px); background-size: 40px 40px; }
+.scenarios .container { position: relative; z-index: 1; }
+.scenarios .section-title { color: var(--white); }
+.scenarios .section-sub { color: rgba(255,255,255,.55); }
+.tab-nav { display: flex; gap: 0; border-bottom: 1px solid rgba(255,255,255,.12); margin-bottom: var(--3xl); overflow-x: auto; scrollbar-width: none; }
+.tab-nav::-webkit-scrollbar { display: none; }
+.tab-btn { font-family: var(--font-head); font-size: 14px; font-weight: 600; color: rgba(255,255,255,.45); padding: var(--md) var(--xl); border-bottom: 2px solid transparent; margin-bottom: -1px; transition: all 200ms var(--ease); white-space: nowrap; flex-shrink: 0; }
+.tab-btn.active { color: var(--white); border-bottom-color: var(--red); }
+.tab-btn:hover:not(.active) { color: rgba(255,255,255,.75); }
+.tab-content { display: none; }
+.tab-content.active { display: grid; grid-template-columns: 1fr 1fr; gap: var(--4xl); align-items: center; animation: fadeIn 300ms var(--ease); }
+@keyframes fadeIn { from{opacity:0;transform:translateY(12px)} to{opacity:1;transform:translateY(0)} }
+.tab-text h3 { font-family: var(--font-head); font-size: 26px; font-weight: 800; color: var(--white); margin-bottom: var(--md); }
+.tab-text p  { font-size: 15px; color: rgba(255,255,255,.6); line-height: 1.75; margin-bottom: var(--xl); }
+.tab-steps { display: flex; flex-direction: column; gap: var(--sm); }
+.tab-step  { display: flex; align-items: flex-start; gap: var(--md); padding: var(--md); background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.07); border-radius: var(--radius-sm); }
+.tab-step-num { width: 28px; height: 28px; border-radius: 50%; background: var(--red); color: var(--white); font-family: var(--font-mono); font-size: 12px; font-weight: 500; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.tab-step-text { font-size: 13px; color: rgba(255,255,255,.6); line-height: 1.6; padding-top: 4px; }
+.tab-visual { display: flex; justify-content: center; }
+.terminal { background: #111; border: 1px solid rgba(255,255,255,.1); border-radius: var(--radius-md); overflow: hidden; width: 100%; max-width: 380px; box-shadow: var(--shadow-lg); }
+.terminal-bar { background: #1e1e1e; padding: var(--sm) var(--md); display: flex; align-items: center; gap: var(--sm); }
+.t-dot { width: 12px; height: 12px; border-radius: 50%; }
+.t-dot:nth-child(1){background:#FF5F57} .t-dot:nth-child(2){background:#FFBD2E} .t-dot:nth-child(3){background:#28CA41}
+.terminal-title { font-family: var(--font-mono); font-size: 11px; color: rgba(255,255,255,.3); margin-left: auto; margin-right: auto; }
+.terminal-body { padding: var(--xl); font-family: var(--font-mono); font-size: 12px; line-height: 1.8; }
+.t-prompt { color: #00d26a; } .t-cmd { color: var(--white); } .t-out { color: rgba(255,255,255,.45); } .t-val { color: var(--red); } .t-ok { color: #00d26a; } .t-cursor { display: inline-block; width: 8px; height: 14px; background: var(--white); animation: cursor-blink .8s step-end infinite; vertical-align: text-bottom; }
+@keyframes cursor-blink { 0%,100%{opacity:1} 50%{opacity:0} }
+@media(max-width:768px) { .tab-content.active { grid-template-columns: 1fr; } .tab-visual { display: none; } }
+
+/* ═══════════════════════════════ HOW IT WORKS */
+.steps__timeline { position: relative; display: grid; grid-template-columns: repeat(4,1fr); gap: var(--xl); }
+.steps__timeline::before { content:''; position:absolute; top: 52px; left: 12%; right: 12%; height: 2px; background: linear-gradient(90deg, var(--red), rgba(227,6,19,.2)); z-index: 0; }
+.step-card { display: flex; flex-direction: column; align-items: center; text-align: center; position: relative; z-index: 1; opacity: 0; transform: translateY(24px); }
+.step-card.visible { opacity: 1; transform: translateY(0); }
+.step-num-wrap { position: relative; margin-bottom: var(--xl); }
+.step-num { width: 80px; height: 80px; border-radius: 50%; background: var(--white); border: 3px solid var(--red); display: flex; align-items: center; justify-content: center; font-family: var(--font-display); font-size: 34px; color: var(--red); position: relative; z-index: 1; transition: all 250ms var(--ease); }
+.step-card:hover .step-num { background: var(--red); color: var(--white); box-shadow: 0 0 0 8px rgba(227,6,19,.1); }
+.step-icon-inner { font-size: 22px; position: absolute; bottom: -4px; right: -8px; background: var(--white); border-radius: 50%; width: 32px; height: 32px; display: flex; align-items: center; justify-content: center; box-shadow: var(--shadow-sm); border: 1px solid var(--gray3); }
+.step-time { font-family: var(--font-mono); font-size: 11px; color: var(--red); background: rgba(227,6,19,.08); padding: 3px 10px; border-radius: 100px; margin-bottom: var(--md); }
+.step-title { font-family: var(--font-head); font-size: 17px; font-weight: 700; color: var(--black); margin-bottom: var(--sm); }
+.step-desc  { font-size: 13px; color: var(--gray1); line-height: 1.7; }
+.steps__cta { text-align: center; margin-top: var(--3xl); }
+@media(max-width:768px) {
+  .steps__timeline { grid-template-columns: 1fr 1fr; }
+  .steps__timeline::before { display: none; }
+}
+@media(max-width:480px) { .steps__timeline { grid-template-columns: 1fr; } }
+
+/* ═══════════════════════════════ TIPS */
+.tips__grid { display: grid; grid-template-columns: repeat(2,1fr); gap: var(--md); }
+.tip-item { display: flex; align-items: flex-start; gap: var(--lg); padding: var(--xl); background: var(--white); border-radius: var(--radius-md); border: 1px solid var(--gray3); transition: all 200ms var(--ease); }
+.tip-item:hover { border-color: rgba(227,6,19,.3); background: rgba(227,6,19,.02); }
+.tip-icon { font-size: 28px; flex-shrink: 0; width: 48px; display: flex; justify-content: center; padding-top: 2px; }
+.tip-title { font-family: var(--font-head); font-size: 15px; font-weight: 700; color: var(--black); margin-bottom: 4px; }
+.tip-desc  { font-size: 13px; color: var(--gray1); line-height: 1.65; }
+@media(max-width:640px) { .tips__grid { grid-template-columns: 1fr; } }
+
+/* ═══════════════════════════════ TESTIMONIALS */
+.testimonials { background: var(--gray4); }
+.testi-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: var(--xl); }
+.testi-card { background: var(--white); border-radius: var(--radius-md); padding: var(--2xl); position: relative; box-shadow: var(--shadow-sm); border: 1px solid rgba(0,0,0,.06); transition: all 250ms var(--ease); }
+.testi-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); }
+.testi-quote { position: absolute; top: var(--xl); right: var(--xl); font-family: var(--font-display); font-size: 64px; color: rgba(227,6,19,.12); line-height: 1; }
+.testi-stars { display: flex; gap: 3px; margin-bottom: var(--md); }
+.testi-star { color: #F5A623; font-size: 16px; }
+.testi-text { font-size: 14px; color: var(--gray1); line-height: 1.75; margin-bottom: var(--xl); font-style: italic; }
+.testi-author { display: flex; align-items: center; gap: var(--md); }
+.testi-avatar { width: 44px; height: 44px; border-radius: 50%; background: linear-gradient(135deg, var(--red), var(--red-dark)); display: flex; align-items: center; justify-content: center; font-family: var(--font-head); font-size: 16px; font-weight: 700; color: var(--white); flex-shrink: 0; }
+.testi-name { font-family: var(--font-head); font-size: 14px; font-weight: 700; color: var(--black); }
+.testi-loc  { font-size: 12px; color: var(--gray2); }
+@media(max-width:768px) { .testi-grid { grid-template-columns: 1fr; } }
+
+/* ═══════════════════════════════ FAQ */
+.faq__grid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--md); max-width: 1000px; margin: 0 auto; }
+.faq-item { background: var(--white); border: 1px solid var(--gray3); border-radius: var(--radius-md); overflow: hidden; transition: border-color 200ms; }
+.faq-item.open { border-color: var(--red); }
+.faq-q { display: flex; align-items: center; justify-content: space-between; gap: var(--md); padding: var(--xl); cursor: pointer; }
+.faq-q-text { font-family: var(--font-head); font-size: 14px; font-weight: 700; color: var(--black); line-height: 1.4; flex: 1; }
+.faq-toggle { width: 28px; height: 28px; border-radius: 50%; border: 1.5px solid var(--gray3); display: flex; align-items: center; justify-content: center; flex-shrink: 0; transition: all 200ms var(--ease); color: var(--gray2); font-size: 18px; line-height: 1; }
+.faq-item.open .faq-toggle { background: var(--red); border-color: var(--red); color: var(--white); transform: rotate(45deg); }
+.faq-a { max-height: 0; overflow: hidden; transition: max-height 300ms var(--ease); }
+.faq-a-inner { padding: 0 var(--xl) var(--xl); font-size: 13px; color: var(--gray1); line-height: 1.75; border-top: 1px solid var(--gray3); padding-top: var(--md); }
+.faq-item.open .faq-a { max-height: 200px; }
+.faq__support { text-align: center; margin-top: var(--3xl); padding: var(--2xl); background: var(--gray4); border-radius: var(--radius-md); max-width: 1000px; margin-left: auto; margin-right: auto; }
+.faq__support p { font-size: 15px; color: var(--gray1); margin-bottom: var(--md); }
+@media(max-width:768px) { .faq__grid { grid-template-columns: 1fr; } }
+
+/* ═══════════════════════════════ FINAL CTA */
+.final-cta { background: var(--red); position: relative; overflow: hidden; text-align: center; }
+.final-cta::before { content:''; position:absolute; inset:0; background: radial-gradient(circle at 30% 50%, rgba(255,255,255,.1) 0%, transparent 60%); pointer-events: none; }
+.final-cta::after  { content:''; position:absolute; inset:0; background: radial-gradient(circle at 70% 50%, rgba(0,0,0,.2) 0%, transparent 60%); pointer-events: none; }
+.final-cta .container { position: relative; z-index: 1; }
+.final-cta h2 { font-family: var(--font-display); font-size: clamp(32px,5vw,60px); color: var(--white); letter-spacing: 1px; margin-bottom: var(--lg); }
+.final-cta p  { font-size: 17px; color: rgba(255,255,255,.8); margin-bottom: var(--2xl); max-width: 560px; margin-left: auto; margin-right: auto; }
+.final-cta__actions { display: flex; align-items: center; justify-content: center; gap: var(--md); flex-wrap: wrap; margin-bottom: var(--xl); }
+.final-cta__micro { font-family: var(--font-mono); font-size: 12px; color: rgba(255,255,255,.55); display: flex; justify-content: center; gap: var(--xl); flex-wrap: wrap; }
+.final-cta__micro span { display: flex; align-items: center; gap: var(--xs); }
+.final-cta__micro span::before { content:'✓'; }
+
+/* ═══════════════════════════════ FOOTER */
+.footer { background: var(--black); padding: var(--3xl) 0 var(--xl); }
+.footer__top { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: var(--3xl); margin-bottom: var(--2xl); padding-bottom: var(--2xl); border-bottom: 1px solid rgba(255,255,255,.08); }
+.footer__brand {}
+.footer__logo { display: flex; align-items: center; gap: var(--sm); margin-bottom: var(--md); }
+.footer__logo-mark { width: 32px; height: 32px; background: var(--red); border-radius: var(--radius-sm); display: flex; align-items: center; justify-content: center; }
+.footer__logo-text { font-family: var(--font-head); font-weight: 800; font-size: 15px; color: var(--white); }
+.footer__tagline { font-size: 13px; color: var(--gray2); line-height: 1.65; max-width: 220px; margin-bottom: var(--xl); }
+.footer__badges { display: flex; flex-wrap: wrap; gap: var(--sm); }
+.footer__badge { font-family: var(--font-mono); font-size: 10px; color: rgba(255,255,255,.4); border: 1px solid rgba(255,255,255,.12); padding: 4px 10px; border-radius: 100px; }
+.footer__col h4 { font-family: var(--font-head); font-size: 13px; font-weight: 700; color: var(--white); margin-bottom: var(--lg); text-transform: uppercase; letter-spacing: 1px; }
+.footer__links { display: flex; flex-direction: column; gap: var(--sm); }
+.footer__links a { font-size: 13px; color: var(--gray2); transition: color 200ms; }
+.footer__links a:hover { color: var(--white); }
+.footer__contact-item { display: flex; align-items: flex-start; gap: var(--sm); margin-bottom: var(--sm); font-size: 13px; color: var(--gray2); }
+.footer__social { display: flex; gap: var(--md); flex-wrap: wrap; }
+.footer__social a { width: 36px; height: 36px; border-radius: var(--radius-sm); background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.1); display: flex; align-items: center; justify-content: center; color: var(--gray2); font-size: 14px; transition: all 200ms; }
+.footer__social a:hover { background: var(--red); border-color: var(--red); color: var(--white); }
+.footer__bottom { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: var(--md); }
+.footer__copy { font-family: var(--font-mono); font-size: 11px; color: rgba(255,255,255,.25); }
+.footer__legal { display: flex; gap: var(--xl); }
+.footer__legal a { font-size: 12px; color: rgba(255,255,255,.3); transition: color 200ms; }
+.footer__legal a:hover { color: rgba(255,255,255,.6); }
+@media(max-width:768px) {
+  .footer__top { grid-template-columns: 1fr 1fr; gap: var(--xl); }
+  .footer__brand { grid-column: 1/-1; }
+}
+@media(max-width:480px) { .footer__top { grid-template-columns: 1fr; } }
+
+/* ═══════════════════════════════ STICKY CTA BAR */
+.sticky-bar { position: fixed; bottom: 0; left: 0; right: 0; z-index: 900; background: var(--red); padding: var(--md) var(--xl); display: flex; align-items: center; justify-content: space-between; gap: var(--md); transform: translateY(100%); transition: transform 300ms var(--ease); box-shadow: 0 -4px 24px rgba(0,0,0,.25); }
+.sticky-bar.visible { transform: translateY(0); }
+.sticky-bar__text { display: flex; gap: var(--lg); flex-wrap: wrap; }
+.sticky-bar__text span { font-family: var(--font-mono); font-size: 11px; color: rgba(255,255,255,.7); display: flex; align-items: center; gap: var(--xs); }
+.sticky-bar__text span::before { content:'✓'; color: rgba(255,255,255,.9); }
+.sticky-bar .btn { padding: 10px 20px; font-size: 13px; background: var(--white); color: var(--red); flex-shrink: 0; }
+.sticky-bar .btn:hover { background: var(--gray4); }
+@media(max-width:600px) { .sticky-bar__text { display: none; } .sticky-bar { justify-content: center; } }
+
+/* ═══════════════════════════════ MISC */
+.reveal { opacity: 0; transform: translateY(20px); transition: opacity 500ms var(--ease), transform 500ms var(--ease); }
+.reveal.visible { opacity: 1; transform: translateY(0); }
+.text-red { color: var(--red); }
+.mt-xl { margin-top: var(--xl); }
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════ NAV ═══════════════════════════ -->
+<nav class="nav transparent" id="nav" aria-label="Điều hướng chính">
+  <div class="container nav__inner">
+    <a class="nav__logo" href="#hero" aria-label="Trang chủ Viettel Networks">
+      <div class="nav__logo-mark">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+      </div>
+      <span class="nav__logo-text">VIETTEL GUIDE</span>
+    </a>
+
+    <ul class="nav__menu" id="navMenu" role="list">
+      <li><a class="nav__link" href="#benefits">Giới Thiệu</a></li>
+      <li><a class="nav__link" href="#steps">Cài Đặt</a></li>
+      <li><a class="nav__link" href="#scenarios">Mở Rộng</a></li>
+      <li><a class="nav__link" href="#faq">Xử Lý Sự Cố</a></li>
+      <li><a class="nav__link" href="#final-cta">Liên Hệ</a></li>
+    </ul>
+
+    <div class="nav__actions">
+      <span class="nav__hotline">📞 18008198</span>
+      <a class="btn btn--primary" href="#steps">Xem Hướng Dẫn Ngay ↓</a>
+    </div>
+    <button class="nav__hamburger" id="hamburger" aria-label="Mở menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- ═══════════════════════════ HERO ══════════════════════════ -->
+<section class="hero" id="hero">
+  <div class="hero__bg">
+    <div class="hero__grid"></div>
+    <div class="hero__glow"></div>
+    <div class="hero__glow2"></div>
+  </div>
+
+  <div class="container">
+    <div class="hero__content">
+      <div class="hero__text">
+        <div class="hero__eyebrow">
+          <span class="tag tag--white">📶 Hướng Dẫn Chính Thức</span>
+          <span class="tag tag--red" style="border-color:rgba(227,6,19,.4)">Miễn Phí</span>
+        </div>
+
+        <h1 class="hero__h1">
+          TỰ CÀI MODEM
+          <span>VIETTEL</span>
+          TẠI NHÀ
+        </h1>
+
+        <p class="hero__sub">Chỉ cần vài bước cơ bản, bạn hoàn toàn có thể tự thiết lập modem Viettel và có ngay kết nối Internet ổn định cho cả gia đình — không cần chờ kỹ thuật viên.</p>
+
+        <div class="hero__actions">
+          <a class="btn btn--primary btn--lg" href="#steps">
+            Bắt Đầu Hướng Dẫn
+            <svg fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+          <a class="btn btn--ghost btn--lg" href="#benefits">Xem Tổng Quan ↓</a>
+        </div>
+
+        <div class="hero__badges">
+          <span class="hero__badge">Không cần kỹ thuật viên</span>
+          <span class="hero__badge">Hoàn toàn miễn phí</span>
+          <span class="hero__badge">10–15 phút là xong</span>
+        </div>
+      </div>
+
+      <div class="hero__visual">
+        <div class="modem-card">
+          <div class="modem-body">
+            <div class="modem-device">
+              <div class="modem-antennas">
+                <div class="modem-antenna"></div>
+                <div class="modem-antenna"></div>
+                <div class="modem-antenna" style="height:42px"></div>
+              </div>
+            </div>
+            <div class="modem-wifi">
+              <div class="wifi-rings">
+                <div class="wifi-ring"></div>
+                <div class="wifi-ring"></div>
+                <div class="wifi-ring"></div>
+              </div>
+              <div class="wifi-dot"></div>
+              <div class="wifi-labels">
+                <span class="wifi-label">2.4GHz <span>●</span></span>
+                <span class="wifi-label">5GHz <span>●</span></span>
+              </div>
+            </div>
+            <div class="modem-status">
+              <div class="status-row">
+                <span class="status-label">INTERNET</span>
+                <span class="status-val">● CONNECTED</span>
+              </div>
+              <div class="status-row">
+                <span class="status-label">WiFi 2.4G</span>
+                <span class="status-val">● ACTIVE</span>
+              </div>
+              <div class="status-row">
+                <span class="status-label">WiFi 5G</span>
+                <span class="status-val red">● INACTIVE</span>
+              </div>
+              <div class="status-row">
+                <span class="status-label">UPTIME</span>
+                <span class="status-val" id="uptime">00:00:00</span>
+              </div>
+            </div>
+            <div class="modem-lights">
+              <div class="modem-light on"></div>
+              <div class="modem-light on2"></div>
+              <div class="modem-light on3"></div>
+              <div class="modem-light off"></div>
+              <div class="modem-light off"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero__scroll" onclick="document.getElementById('stats').scrollIntoView({behavior:'smooth'})" aria-label="Cuộn xuống">
+    <span>Khám Phá</span>
+    <div class="scroll-arrow"></div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════ STATS ════════════════════════ -->
+<section id="stats" class="stats">
+  <div class="container">
+    <div class="stats__inner">
+      <div class="stats__item">
+        <div class="stats__num" data-target="50000" data-suffix="+">0</div>
+        <div class="stats__label">Người tự cài thành công</div>
+      </div>
+      <div class="stats__item">
+        <div class="stats__num">4</div>
+        <div class="stats__label">Bước đơn giản</div>
+      </div>
+      <div class="stats__item">
+        <div class="stats__num">15<span style="font-size:.5em">phút</span></div>
+        <div class="stats__label">Thời gian trung bình</div>
+      </div>
+      <div class="stats__item">
+        <div class="stats__num">24/7</div>
+        <div class="stats__label">Hỗ trợ kỹ thuật</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════ BENEFITS ═════════════════════ -->
+<section id="benefits" class="section" aria-labelledby="benefits-title">
+  <div class="container">
+    <div class="section-head">
+      <span class="section-label">Tại Sao Nên Tự Làm?</span>
+      <h2 class="section-title" id="benefits-title">Tự Cài — Tiết Kiệm &amp; Chủ Động Hơn</h2>
+      <p class="section-sub">Không cần chờ kỹ thuật viên. Không mất thêm phí. Hoàn toàn trong tầm tay.</p>
+    </div>
+    <div class="benefits__grid">
+      <div class="benefit-card" style="transition-delay:.05s">
+        <div class="benefit-icon" aria-hidden="true">🔌</div>
+        <h3 class="benefit-title">Cài đặt dễ dàng trong 4 bước</h3>
+        <p class="benefit-desc">Chỉ cần cắm dây, truy cập giao diện và điền thông tin tài khoản — không cần kiến thức kỹ thuật sâu. Hoàn thành trong 10–15 phút.</p>
+      </div>
+      <div class="benefit-card" style="transition-delay:.1s">
+        <div class="benefit-icon" aria-hidden="true">📶</div>
+        <h3 class="benefit-title">Kết nối ổn định, tốc độ cao</h3>
+        <p class="benefit-desc">Modem Viettel hỗ trợ đồng thời 2.4GHz và 5GHz — linh hoạt cho mọi thiết bị, từ điện thoại đến laptop và Smart TV.</p>
+      </div>
+      <div class="benefit-card" style="transition-delay:.15s">
+        <div class="benefit-icon" aria-hidden="true">🏠</div>
+        <h3 class="benefit-title">Phủ sóng toàn ngôi nhà</h3>
+        <p class="benefit-desc">Công nghệ Mesh giúp mở rộng vùng phủ sóng đến mọi ngóc ngách, kể cả nhà nhiều tầng hay diện tích lớn.</p>
+      </div>
+      <div class="benefit-card" style="transition-delay:.2s">
+        <div class="benefit-icon" aria-hidden="true">🔒</div>
+        <h3 class="benefit-title">Bảo mật mạng gia đình</h3>
+        <p class="benefit-desc">Hỗ trợ mã hóa WPA2/WPA3 và quản lý thiết bị kết nối từ ứng dụng My Viettel — kiểm soát mạng trong tầm tay.</p>
+      </div>
+      <div class="benefit-card" style="transition-delay:.25s">
+        <div class="benefit-icon" aria-hidden="true">📱</div>
+        <h3 class="benefit-title">Quản lý dễ qua ứng dụng</h3>
+        <p class="benefit-desc">Ứng dụng My Viettel cho phép cấu hình, theo dõi và kiểm soát mạng WiFi từ xa chỉ với vài thao tác trên điện thoại.</p>
+      </div>
+      <div class="benefit-card" style="transition-delay:.3s">
+        <div class="benefit-icon" aria-hidden="true">🛠️</div>
+        <h3 class="benefit-title">Tự xử lý sự cố — không cần hotline</h3>
+        <p class="benefit-desc">Hướng dẫn xử lý 4 lỗi phổ biến nhất — bạn tự khắc phục mà không cần chờ hỗ trợ kỹ thuật đến tận nhà.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════ SCENARIOS ════════════════════ -->
+<section id="scenarios" class="section scenarios" aria-labelledby="scenarios-title">
+  <div class="container">
+    <div class="section-head">
+      <span class="section-label" style="color:rgba(255,255,255,.5)">3 Kịch Bản</span>
+      <h2 class="section-title section-title--light" id="scenarios-title">Chọn Đúng Kịch Bản Của Bạn</h2>
+      <p class="section-sub section-sub--light">Tuỳ nhu cầu và thiết bị bạn có, chọn đúng kịch bản để bắt đầu ngay.</p>
+    </div>
+
+    <div class="tab-nav" role="tablist" aria-label="Kịch bản cài đặt">
+      <button class="tab-btn active" role="tab" aria-selected="true"  aria-controls="tab1" data-tab="1">1. Cài Đặt Cơ Bản</button>
+      <button class="tab-btn"        role="tab" aria-selected="false" aria-controls="tab2" data-tab="2">2. Hệ Thống Mesh</button>
+      <button class="tab-btn"        role="tab" aria-selected="false" aria-controls="tab3" data-tab="3">3. WiFi 5GHz Tốc Độ Cao</button>
+    </div>
+
+    <div class="tab-content active" id="tab1" role="tabpanel">
+      <div class="tab-text">
+        <h3>Cài Đặt Modem Đơn — Phù Hợp Mọi Nhà</h3>
+        <p>Giải pháp nhanh nhất để có Internet ngay. Phù hợp căn hộ, nhà nhỏ, hoặc khi bạn mới lắp đường truyền Viettel lần đầu.</p>
+        <div class="tab-steps">
+          <div class="tab-step"><div class="tab-step-num">1</div><div class="tab-step-text">Cắm nguồn và kết nối cáp Ethernet vào máy tính</div></div>
+          <div class="tab-step"><div class="tab-step-num">2</div><div class="tab-step-text">Mở trình duyệt → nhập <strong style="color:#fff">192.168.1.1</strong> → đăng nhập <strong style="color:#fff">admin/admin</strong></div></div>
+          <div class="tab-step"><div class="tab-step-num">3</div><div class="tab-step-text">Vào WAN → chọn PPPoE → nhập tài khoản Viettel cấp</div></div>
+          <div class="tab-step"><div class="tab-step-num">4</div><div class="tab-step-text">Wireless Settings → đặt tên WiFi (SSID) &amp; mật khẩu → Lưu</div></div>
+        </div>
+      </div>
+      <div class="tab-visual">
+        <div class="terminal">
+          <div class="terminal-bar">
+            <div class="t-dot"></div><div class="t-dot"></div><div class="t-dot"></div>
+            <div class="terminal-title">browser — 192.168.1.1</div>
+          </div>
+          <div class="terminal-body">
+            <div><span class="t-prompt">URL › </span><span class="t-cmd">192.168.1.1</span></div>
+            <div><span class="t-out">Login: </span><span class="t-val">admin / admin</span></div>
+            <div><span class="t-out">──────────────────────</span></div>
+            <div><span class="t-out">WAN Type:  </span><span class="t-val">PPPoE</span></div>
+            <div><span class="t-out">Username:  </span><span class="t-val">083xxxx@vnn</span></div>
+            <div><span class="t-out">Password:  </span><span class="t-val">••••••••</span></div>
+            <div><span class="t-out">──────────────────────</span></div>
+            <div><span class="t-out">SSID:      </span><span class="t-val">NhaToi_WiFi</span></div>
+            <div><span class="t-out">Security:  </span><span class="t-val">WPA3</span></div>
+            <div><span class="t-out">──────────────────────</span></div>
+            <div><span class="t-ok">✓ Connected — 234 Mbps</span> <span class="t-cursor"></span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tab-content" id="tab2" role="tabpanel">
+      <div class="tab-text">
+        <h3>Home WiFi Mesh — Phủ Sóng Toàn Nhà</h3>
+        <p>Công nghệ Mesh loại bỏ điểm chết WiFi trong nhà nhiều tầng. Node chính điều phối, node phụ mở rộng liền mạch.</p>
+        <div class="tab-steps">
+          <div class="tab-step"><div class="tab-step-num">1</div><div class="tab-step-text">Kết nối Modem F670Y với máy tính qua cáp LAN</div></div>
+          <div class="tab-step"><div class="tab-step-num">2</div><div class="tab-step-text">Đăng nhập → mục Topology → chọn thiết lập Global (Controller)</div></div>
+          <div class="tab-step"><div class="tab-step-num">3</div><div class="tab-step-text">Bấm nút WPS trên node chính, sau đó trên từng node phụ</div></div>
+          <div class="tab-step"><div class="tab-step-num">4</div><div class="tab-step-text">Đặt node phụ ở vị trí tầng giữa để tối ưu vùng phủ sóng</div></div>
+        </div>
+      </div>
+      <div class="tab-visual">
+        <div class="terminal">
+          <div class="terminal-bar">
+            <div class="t-dot"></div><div class="t-dot"></div><div class="t-dot"></div>
+            <div class="terminal-title">Mesh Network Topology</div>
+          </div>
+          <div class="terminal-body">
+            <div><span class="t-ok">● CONTROLLER (F670Y)</span></div>
+            <div><span class="t-out">  └─ IP: 192.168.1.1</span></div>
+            <div><span class="t-out">  └─ Mode: </span><span class="t-val">Global</span></div>
+            <div><span class="t-out">  └─ Devices: </span><span class="t-val">3</span></div>
+            <div><span class="t-out">──────────────────────</span></div>
+            <div><span class="t-ok">● NODE 1 (Tầng 2)</span></div>
+            <div><span class="t-out">  └─ Signal: </span><span class="t-val">-52 dBm</span></div>
+            <div><span class="t-out">  └─ Link:   </span><span class="t-val">5GHz backhaul</span></div>
+            <div><span class="t-out">──────────────────────</span></div>
+            <div><span class="t-ok">● NODE 2 (Tầng 3)</span></div>
+            <div><span class="t-out">  └─ Signal: </span><span class="t-val">-58 dBm</span></div>
+            <div><span class="t-ok">✓ Mesh Active — 3 nodes</span> <span class="t-cursor"></span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tab-content" id="tab3" role="tabpanel">
+      <div class="tab-text">
+        <h3>Kích Hoạt WiFi 5GHz — Tốc Độ Vượt Trội</h3>
+        <p>Băng tần 5GHz ít nhiễu hơn, lý tưởng cho gaming, streaming 4K và làm việc từ xa. Phù hợp thiết bị đặt gần modem.</p>
+        <div class="tab-steps">
+          <div class="tab-step"><div class="tab-step-num">1</div><div class="tab-step-text">Đăng nhập giao diện quản trị → Dual Band Selection</div></div>
+          <div class="tab-step"><div class="tab-step-num">2</div><div class="tab-step-text">Chọn <strong style="color:#fff">Concurrently 2.4GHz &amp; 5GHz</strong> để dùng cả hai</div></div>
+          <div class="tab-step"><div class="tab-step-num">3</div><div class="tab-step-text">Vào Wireless 5GHz → đặt SSID, chọn Channel Auto, bật WPA3</div></div>
+          <div class="tab-step"><div class="tab-step-num">4</div><div class="tab-step-text">System Tools → Reboot → áp dụng cài đặt mới</div></div>
+        </div>
+      </div>
+      <div class="tab-visual">
+        <div class="terminal">
+          <div class="terminal-bar">
+            <div class="t-dot"></div><div class="t-dot"></div><div class="t-dot"></div>
+            <div class="terminal-title">Dual Band Status</div>
+          </div>
+          <div class="terminal-body">
+            <div><span class="t-out">Band Mode: </span><span class="t-val">Concurrent</span></div>
+            <div><span class="t-out">──────────────────────</span></div>
+            <div><span class="t-ok">● 2.4GHz</span></div>
+            <div><span class="t-out">  SSID:    </span><span class="t-val">NhaToi_WiFi</span></div>
+            <div><span class="t-out">  Channel: </span><span class="t-val">6</span></div>
+            <div><span class="t-out">  Speed:   </span><span class="t-val">~150 Mbps</span></div>
+            <div><span class="t-out">──────────────────────</span></div>
+            <div><span class="t-ok">● 5GHz  ← NEWLY ACTIVE</span></div>
+            <div><span class="t-out">  SSID:    </span><span class="t-val">NhaToi_5G</span></div>
+            <div><span class="t-out">  Channel: </span><span class="t-val">Auto (149)</span></div>
+            <div><span class="t-out">  Speed:   </span><span class="t-val">~600 Mbps</span></div>
+            <div><span class="t-ok">✓ Both bands active</span> <span class="t-cursor"></span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════ HOW IT WORKS ═════════════════ -->
+<section id="steps" class="section section--gray" aria-labelledby="steps-title">
+  <div class="container">
+    <div class="section-head" style="text-align:center">
+      <span class="section-label">Hướng Dẫn Từng Bước</span>
+      <h2 class="section-title" id="steps-title" style="margin:0 auto var(--md)">Cài Đặt Modem — Chỉ 4 Bước</h2>
+      <p class="section-sub" style="margin:0 auto">Làm theo từng bước, kết nối thành công ngay lần đầu.</p>
+    </div>
+
+    <div class="steps__timeline">
+      <div class="step-card" style="transition-delay:.05s">
+        <div class="step-num-wrap">
+          <div class="step-num">1</div>
+          <div class="step-icon-inner">🔌</div>
+        </div>
+        <span class="step-time">~2 phút</span>
+        <h3 class="step-title">Kết nối phần cứng</h3>
+        <p class="step-desc">Cắm nguồn điện vào modem. Dùng cáp Ethernet kết nối modem với máy tính. Đảm bảo đèn nguồn sáng ổn định.</p>
+      </div>
+      <div class="step-card" style="transition-delay:.15s">
+        <div class="step-num-wrap">
+          <div class="step-num">2</div>
+          <div class="step-icon-inner">🌐</div>
+        </div>
+        <span class="step-time">~1 phút</span>
+        <h3 class="step-title">Truy cập giao diện</h3>
+        <p class="step-desc">Mở trình duyệt, nhập <strong>192.168.1.1</strong> hoặc <strong>192.168.0.1</strong>. Đăng nhập với <code style="font-family:var(--font-mono);font-size:12px;background:#f0f0f0;padding:1px 5px;border-radius:3px">admin / admin</code></p>
+      </div>
+      <div class="step-card" style="transition-delay:.25s">
+        <div class="step-num-wrap">
+          <div class="step-num">3</div>
+          <div class="step-icon-inner">⚙️</div>
+        </div>
+        <span class="step-time">~5 phút</span>
+        <h3 class="step-title">Thiết lập Internet</h3>
+        <p class="step-desc">Vào <strong>WAN / Internet Settings</strong> → chọn <strong>PPPoE</strong> → nhập tài khoản Viettel cấp → Lưu &amp; khởi động lại modem.</p>
+      </div>
+      <div class="step-card" style="transition-delay:.35s">
+        <div class="step-num-wrap">
+          <div class="step-num">4</div>
+          <div class="step-icon-inner">📶</div>
+        </div>
+        <span class="step-time">~2 phút</span>
+        <h3 class="step-title">Đặt tên &amp; mật khẩu WiFi</h3>
+        <p class="step-desc">Vào <strong>Wireless Settings</strong> → đặt tên mạng (SSID) và mật khẩu theo ý muốn → Lưu. ✅ Xong!</p>
+      </div>
+    </div>
+
+    <div class="steps__cta">
+      <a class="btn btn--primary btn--lg" href="#faq">
+        Tôi Đã Làm Xong — Xem Thêm Mẹo Tối Ưu
+        <svg fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════ TIPS ══════════════════════════ -->
+<section class="section" aria-labelledby="tips-title">
+  <div class="container">
+    <div class="section-head">
+      <span class="section-label">Mẹo Thực Tiễn</span>
+      <h2 class="section-title" id="tips-title">Tối Ưu WiFi Gia Đình — 6 Mẹo Hay</h2>
+      <p class="section-sub">Áp dụng để mạng luôn mạnh, ổn định và bảo mật.</p>
+    </div>
+    <div class="tips__grid">
+      <div class="tip-item reveal">
+        <div class="tip-icon" aria-hidden="true">📍</div>
+        <div><div class="tip-title">Đặt modem ở trung tâm nhà</div><p class="tip-desc">Tránh tường dày và thiết bị gây nhiễu như lò vi sóng, tivi hoặc điện thoại không dây để tín hiệu phủ đều.</p></div>
+      </div>
+      <div class="tip-item reveal" style="transition-delay:.08s">
+        <div class="tip-icon" aria-hidden="true">📡</div>
+        <div><div class="tip-title">Dùng đúng băng tần</div><p class="tip-desc">Thiết bị gần modem dùng 5GHz cho tốc độ cao; thiết bị xa hoặc qua nhiều tường dùng 2.4GHz cho phạm vi rộng hơn.</p></div>
+      </div>
+      <div class="tip-item reveal" style="transition-delay:.12s">
+        <div class="tip-icon" aria-hidden="true">🔑</div>
+        <div><div class="tip-title">Đổi mật khẩu mặc định ngay</div><p class="tip-desc">Mật khẩu admin/admin rất dễ bị xâm nhập. Đặt mật khẩu mạnh ngay sau khi cài đặt xong và dùng mã hóa WPA3.</p></div>
+      </div>
+      <div class="tip-item reveal" style="transition-delay:.16s">
+        <div class="tip-icon" aria-hidden="true">🔄</div>
+        <div><div class="tip-title">Cập nhật firmware định kỳ</div><p class="tip-desc">Firmware mới vá lỗ hổng bảo mật và cải thiện hiệu suất. Kiểm tra trong System Tools của giao diện quản trị.</p></div>
+      </div>
+      <div class="tip-item reveal" style="transition-delay:.2s">
+        <div class="tip-icon" aria-hidden="true">🌐</div>
+        <div><div class="tip-title">Mở rộng bằng Mesh hoặc Repeater</div><p class="tip-desc">Nhà nhiều tầng hoặc diện tích lớn? Dùng hệ thống Mesh Viettel để phủ sóng liền mạch toàn bộ không gian.</p></div>
+      </div>
+      <div class="tip-item reveal" style="transition-delay:.24s">
+        <div class="tip-icon" aria-hidden="true">📱</div>
+        <div><div class="tip-title">Quản lý từ xa qua My Viettel</div><p class="tip-desc">Ứng dụng My Viettel cho phép xem thiết bị kết nối, chặn thiết bị lạ và cấu hình mạng mọi lúc mọi nơi.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════ TESTIMONIALS ═════════════════ -->
+<section class="section testimonials" aria-labelledby="testi-title">
+  <div class="container">
+    <div class="section-head" style="text-align:center">
+      <span class="section-label">Phản Hồi Người Dùng</span>
+      <h2 class="section-title" id="testi-title" style="margin:0 auto var(--md)">Hàng Ngàn Gia Đình Đã Tự Cài Thành Công</h2>
+      <p class="section-sub" style="margin:0 auto">Không cần kỹ thuật viên. Không cần chờ đợi.</p>
+    </div>
+    <div class="testi-grid">
+      <div class="testi-card reveal">
+        <div class="testi-quote" aria-hidden="true">"</div>
+        <div class="testi-stars" aria-label="5 sao">★★★★★</div>
+        <p class="testi-text">"Mình tự cài trong đúng 15 phút, không cần gọi Viettel lên. Hướng dẫn rõ ràng từng bước, ai cũng làm được!"</p>
+        <div class="testi-author">
+          <div class="testi-avatar" aria-hidden="true">T</div>
+          <div><div class="testi-name">Trần Thị Bích</div><div class="testi-loc">TP. Hồ Chí Minh</div></div>
+        </div>
+      </div>
+      <div class="testi-card reveal" style="transition-delay:.1s">
+        <div class="testi-quote" aria-hidden="true">"</div>
+        <div class="testi-stars" aria-label="5 sao">★★★★★</div>
+        <p class="testi-text">"Nhà 3 tầng mà cài Mesh theo hướng dẫn là sóng phủ khắp, không còn điểm mù. Tiết kiệm được cả tiền kỹ thuật viên!"</p>
+        <div class="testi-author">
+          <div class="testi-avatar" aria-hidden="true">N</div>
+          <div><div class="testi-name">Nguyễn Văn Hùng</div><div class="testi-loc">Hà Nội</div></div>
+        </div>
+      </div>
+      <div class="testi-card reveal" style="transition-delay:.2s">
+        <div class="testi-quote" aria-hidden="true">"</div>
+        <div class="testi-stars" aria-label="4 sao">★★★★☆</div>
+        <p class="testi-text">"Bật thêm băng tần 5GHz theo hướng dẫn, tốc độ mạng tăng hẳn. Gaming không còn lag nữa. Cài đặt khá dễ hiểu."</p>
+        <div class="testi-author">
+          <div class="testi-avatar" aria-hidden="true">L</div>
+          <div><div class="testi-name">Lê Minh Khoa</div><div class="testi-loc">Đà Nẵng</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════ FAQ ═══════════════════════════ -->
+<section id="faq" class="section" aria-labelledby="faq-title">
+  <div class="container">
+    <div class="section-head" style="text-align:center">
+      <span class="section-label">FAQ</span>
+      <h2 class="section-title" id="faq-title" style="margin:0 auto var(--md)">Câu Hỏi Thường Gặp</h2>
+      <p class="section-sub" style="margin:0 auto">Giải đáp nhanh các thắc mắc phổ biến nhất.</p>
+    </div>
+
+    <div class="faq__grid">
+      <div class="faq-item"><div class="faq-q" role="button" tabindex="0" aria-expanded="false"><span class="faq-q-text">Địa chỉ IP nào để vào giao diện modem Viettel?</span><span class="faq-toggle" aria-hidden="true">+</span></div><div class="faq-a"><div class="faq-a-inner">Thông thường là <strong>192.168.1.1</strong> hoặc <strong>192.168.0.1</strong>. Nhập vào thanh địa chỉ trình duyệt sau khi kết nối vào mạng WiFi của modem. Thông tin cũng có ở mặt sau thiết bị.</div></div></div>
+
+      <div class="faq-item"><div class="faq-q" role="button" tabindex="0" aria-expanded="false"><span class="faq-q-text">Tên đăng nhập và mật khẩu mặc định là gì?</span><span class="faq-toggle" aria-hidden="true">+</span></div><div class="faq-a"><div class="faq-a-inner">Mặc định thường là <strong>admin/admin</strong> hoặc in ở mặt sau thiết bị. Bạn nên đổi mật khẩu ngay sau khi cài đặt thành công để bảo mật.</div></div></div>
+
+      <div class="faq-item"><div class="faq-q" role="button" tabindex="0" aria-expanded="false"><span class="faq-q-text">PPPoE là gì? Tôi cần thông tin gì để điền?</span><span class="faq-toggle" aria-hidden="true">+</span></div><div class="faq-a"><div class="faq-a-inner">PPPoE là phương thức kết nối Internet qua đường truyền cáp quang. Bạn cần <strong>tên đăng nhập</strong> và <strong>mật khẩu</strong> do Viettel cấp khi đăng ký gói cước (thường in trên hợp đồng hoặc gửi qua SMS).</div></div></div>
+
+      <div class="faq-item"><div class="faq-q" role="button" tabindex="0" aria-expanded="false"><span class="faq-q-text">Modem Viettel có hỗ trợ WiFi 5GHz không?</span><span class="faq-toggle" aria-hidden="true">+</span></div><div class="faq-a"><div class="faq-a-inner">Có. Vào <strong>Dual Band Selection</strong> và chọn <strong>Concurrently with 2.4GHz and 5GHz</strong> để sử dụng cả hai băng tần cùng lúc. Băng 5GHz nhanh hơn nhưng phạm vi ngắn hơn 2.4GHz.</div></div></div>
+
+      <div class="faq-item"><div class="faq-q" role="button" tabindex="0" aria-expanded="false"><span class="faq-q-text">WiFi bị chập chờn, mất kết nối — tôi cần làm gì?</span><span class="faq-toggle" aria-hidden="true">+</span></div><div class="faq-a"><div class="faq-a-inner">Khởi động lại modem (tắt 30 giây rồi bật lại), kiểm tra nguồn điện ổn định, loại bỏ vật cản gần modem. Nếu vẫn lỗi, kiểm tra đèn tín hiệu và liên hệ hotline Viettel <strong>18008198</strong>.</div></div></div>
+
+      <div class="faq-item"><div class="faq-q" role="button" tabindex="0" aria-expanded="false"><span class="faq-q-text">Nhà 3 tầng — làm sao WiFi phủ khắp?</span><span class="faq-toggle" aria-hidden="true">+</span></div><div class="faq-a"><div class="faq-a-inner">Dùng hệ thống <strong>Home WiFi Mesh Viettel</strong> hoặc kết nối router phụ theo mô hình LAN-LAN (Bridge Mode). Xem hướng dẫn chi tiết tại kịch bản 2 ở trên.</div></div></div>
+
+      <div class="faq-item"><div class="faq-q" role="button" tabindex="0" aria-expanded="false"><span class="faq-q-text">Làm sao chặn thiết bị lạ truy cập WiFi?</span><span class="faq-toggle" aria-hidden="true">+</span></div><div class="faq-a"><div class="faq-a-inner">Đăng nhập giao diện quản trị modem → kiểm tra danh sách thiết bị đang kết nối → chặn thiết bị không mong muốn. Hoặc quản lý dễ dàng hơn qua ứng dụng <strong>My Viettel</strong>.</div></div></div>
+
+      <div class="faq-item"><div class="faq-q" role="button" tabindex="0" aria-expanded="false"><span class="faq-q-text">Tôi có cần cập nhật firmware modem không?</span><span class="faq-toggle" aria-hidden="true">+</span></div><div class="faq-a"><div class="faq-a-inner">Có. Firmware mới cải thiện hiệu năng và vá lỗ hổng bảo mật. Kiểm tra trong <strong>System Tools → Firmware Upgrade</strong> của giao diện quản trị. Nên kiểm tra mỗi 3–6 tháng.</div></div></div>
+    </div>
+
+    <div class="faq__support reveal">
+      <p>Không tìm thấy câu trả lời bạn cần?</p>
+      <a class="btn btn--outline" href="tel:18008198">
+        📞 Gọi Hotline Viettel 18008198
+        <svg fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════ FINAL CTA ════════════════════ -->
+<section id="final-cta" class="section final-cta">
+  <div class="container">
+    <h2>Sẵn Sàng Có Mạng WiFi Ổn Định Ngay Hôm Nay?</h2>
+    <p>Làm theo hướng dẫn — 4 bước, 15 phút — và không cần gọi kỹ thuật viên nữa.</p>
+    <div class="final-cta__actions">
+      <a class="btn btn--white btn--lg" href="#steps">
+        Bắt Đầu Cài Đặt Ngay
+        <svg fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+      <a class="btn btn--ghost btn--lg" href="tel:18008198">Vẫn gặp sự cố? Gọi Viettel →</a>
+    </div>
+    <div class="final-cta__micro">
+      <span>Miễn phí</span>
+      <span>Không cần đăng ký</span>
+      <span>Áp dụng được ngay</span>
+      <span>Nội dung kiểm duyệt kỹ thuật</span>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════ FOOTER ═══════════════════════ -->
+<footer class="footer" aria-label="Chân trang">
+  <div class="container">
+    <div class="footer__top">
+      <div class="footer__brand">
+        <div class="footer__logo" aria-label="Viettel Networks">
+          <div class="footer__logo-mark">
+            <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" width="16" height="16"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+          </div>
+          <span class="footer__logo-text">VIETTEL NETWORKS</span>
+        </div>
+        <p class="footer__tagline">Kết Nối Ổn Định — Sống Tiện Hơn. Hướng dẫn kỹ thuật chính thức từ VTNet.</p>
+        <div class="footer__badges">
+          <span class="footer__badge">🔒 SSL Secured</span>
+          <span class="footer__badge">✓ Kiểm Duyệt Kỹ Thuật</span>
+          <span class="footer__badge">VTNet 2025</span>
+        </div>
+      </div>
+
+      <div class="footer__col">
+        <h4>Hướng Dẫn</h4>
+        <nav class="footer__links" aria-label="Điều hướng hướng dẫn">
+          <a href="#benefits">Giới thiệu</a>
+          <a href="#steps">Cài đặt cơ bản</a>
+          <a href="#scenarios">Mesh &amp; Mở rộng</a>
+          <a href="#scenarios">WiFi 5GHz</a>
+          <a href="#faq">Xử lý sự cố</a>
+        </nav>
+      </div>
+
+      <div class="footer__col">
+        <h4>Liên Hệ</h4>
+        <div class="footer__contact-item">📞 Hotline: 18008198</div>
+        <div class="footer__contact-item">📧 support@viettel.com.vn</div>
+        <div class="footer__contact-item">🕐 Hỗ trợ 24/7</div>
+      </div>
+
+      <div class="footer__col">
+        <h4>Theo Dõi</h4>
+        <div class="footer__social" aria-label="Mạng xã hội Viettel">
+          <a href="#" aria-label="Facebook Viettel">f</a>
+          <a href="#" aria-label="Zalo Viettel">Z</a>
+          <a href="#" aria-label="YouTube Viettel">▶</a>
+        </div>
+        <div style="margin-top:var(--xl)">
+          <a href="#" style="font-size:13px;color:var(--gray2);transition:color 200ms" onmouseover="this.style.color='#fff'" onmouseout="this.style.color='var(--gray2)'">Chính sách bảo mật</a><br>
+          <a href="#" style="font-size:13px;color:var(--gray2);transition:color 200ms;margin-top:var(--sm);display:inline-block" onmouseover="this.style.color='#fff'" onmouseout="this.style.color='var(--gray2)'">Điều khoản sử dụng</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer__bottom">
+      <p class="footer__copy">© 2025 Tổng Công ty Mạng lưới Viettel (VTNet). Bảo lưu mọi quyền.</p>
+      <div class="footer__legal">
+        <a href="#">Bảo Mật</a>
+        <a href="#">Điều Khoản</a>
+        <a href="#">Cookie</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- ═══════════════════════════ STICKY BAR ════════════════════ -->
+<div class="sticky-bar" id="stickyBar" role="complementary" aria-label="Thanh hành động nhanh">
+  <div class="sticky-bar__text">
+    <span>Không cần kỹ thuật viên</span>
+    <span>4 bước đơn giản</span>
+    <span>Miễn phí</span>
+  </div>
+  <a class="btn" href="#steps">Bắt Đầu Ngay →</a>
+</div>
+
+<!-- ═══════════════════════════ JAVASCRIPT ════════════════════ -->
+<script>
+// ── NAV SCROLL & TRANSPARENCY ─────────────────────────────────
+const nav = document.getElementById('nav');
+const hamburger = document.getElementById('hamburger');
+const navMenu = document.getElementById('navMenu');
+const heroEl = document.getElementById('hero');
+const stickyBar = document.getElementById('stickyBar');
+
+function updateNav() {
+  const heroBottom = heroEl.getBoundingClientRect().bottom;
+  if (heroBottom < 80) {
+    nav.classList.remove('transparent');
+    nav.classList.add('scrolled');
+  } else {
+    nav.classList.add('transparent');
+    nav.classList.remove('scrolled');
+  }
+  if (window.scrollY > window.innerHeight * 0.8) {
+    stickyBar.classList.add('visible');
+  } else {
+    stickyBar.classList.remove('visible');
+  }
+}
+window.addEventListener('scroll', updateNav, { passive: true });
+updateNav();
+
+hamburger.addEventListener('click', () => {
+  const open = navMenu.classList.toggle('open');
+  hamburger.classList.toggle('open', open);
+  hamburger.setAttribute('aria-expanded', open);
+});
+
+// Close menu on link click
+navMenu.querySelectorAll('.nav__link').forEach(l => l.addEventListener('click', () => {
+  navMenu.classList.remove('open');
+  hamburger.classList.remove('open');
+  hamburger.setAttribute('aria-expanded', 'false');
+}));
+
+// ── SCROLL SPY ────────────────────────────────────────────────
+const sections = ['benefits','scenarios','steps','faq','final-cta'];
+const navLinks = document.querySelectorAll('.nav__link');
+const io = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      const id = e.target.id;
+      navLinks.forEach(l => l.classList.toggle('active', l.getAttribute('href') === '#'+id));
+    }
+  });
+}, { rootMargin: '-40% 0px -55% 0px' });
+sections.forEach(id => { const el=document.getElementById(id); if(el) io.observe(el); });
+
+// ── INTERSECTION OBSERVER FOR ANIMATIONS ──────────────────────
+const animObs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); animObs.unobserve(e.target); } });
+}, { threshold: 0.12 });
+document.querySelectorAll('.benefit-card, .step-card, .reveal').forEach(el => animObs.observe(el));
+
+// ── COUNTER ANIMATION ─────────────────────────────────────────
+const counterObs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (!e.isIntersecting) return;
+    const el = e.target;
+    const target = parseInt(el.dataset.target);
+    const suffix = el.dataset.suffix || '';
+    if (!target) return;
+    const duration = 1800;
+    const start = performance.now();
+    const step = ts => {
+      const p = Math.min((ts - start) / duration, 1);
+      const ease = 1 - Math.pow(1 - p, 3);
+      el.textContent = Math.floor(ease * target).toLocaleString('vi-VN') + suffix;
+      if (p < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+    counterObs.unobserve(el);
+  });
+}, { threshold: 0.5 });
+document.querySelectorAll('[data-target]').forEach(el => counterObs.observe(el));
+
+// ── UPTIME CLOCK ──────────────────────────────────────────────
+const uptimeEl = document.getElementById('uptime');
+let uptimeSec = Math.floor(Math.random() * 3600 * 48);
+setInterval(() => {
+  uptimeSec++;
+  const h = String(Math.floor(uptimeSec/3600)).padStart(2,'0');
+  const m = String(Math.floor((uptimeSec%3600)/60)).padStart(2,'0');
+  const s = String(uptimeSec%60).padStart(2,'0');
+  if(uptimeEl) uptimeEl.textContent = `${h}:${m}:${s}`;
+}, 1000);
+
+// ── TABS ──────────────────────────────────────────────────────
+document.querySelectorAll('.tab-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const n = btn.dataset.tab;
+    document.querySelectorAll('.tab-btn').forEach(b => { b.classList.remove('active'); b.setAttribute('aria-selected','false'); });
+    document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+    btn.classList.add('active');
+    btn.setAttribute('aria-selected','true');
+    const tc = document.getElementById('tab'+n);
+    if(tc) tc.classList.add('active');
+  });
+});
+
+// ── FAQ ACCORDION ─────────────────────────────────────────────
+document.querySelectorAll('.faq-q').forEach(q => {
+  const toggle = () => {
+    const item = q.parentElement;
+    const open = item.classList.toggle('open');
+    q.setAttribute('aria-expanded', open);
+    q.querySelector('.faq-toggle').textContent = open ? '×' : '+';
+  };
+  q.addEventListener('click', toggle);
+  q.addEventListener('keydown', e => { if(e.key==='Enter'||e.key===' ') { e.preventDefault(); toggle(); } });
+});
+</script>
+</body>
+</html>
